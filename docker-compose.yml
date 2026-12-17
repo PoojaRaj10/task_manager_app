@@ -1,0 +1,34 @@
+services:
+  mongo:
+    image: mongo:latest
+    ports:
+      - "27018:27017"
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=mongoadmin
+      - MONGO_INITDB_ROOT_PASSWORD=secret
+    container_name: task-mongo
+    volumes:
+      - mongo-data:/data/db
+
+  backend:
+    build: ./backend
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGO_URI=mongodb://mongoadmin:secret@mongo:27017/taskdb?authSource=admin
+    depends_on:
+      - mongo
+    container_name: task-backend
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    container_name: task-frontend
+    stdin_open: true
+    tty: true
+
+volumes:
+  mongo-data:
