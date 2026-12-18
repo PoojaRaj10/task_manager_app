@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import './App.css';
 
-const API_URL = 'http://13.210.52.210:5000/api/tasks';
+const API_URL = 'http://13.210.52.210:5001/api/tasks';
 
 function App() {
   const [tasks, setTasks] = useState([]);
