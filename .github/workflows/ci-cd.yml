@@ -52,9 +52,17 @@ jobs:
             sudo docker network create task_manager_app-network || true
             sudo docker pull poojaraj1/task-backend:latest
             sudo docker pull poojaraj1/frontend:latest
+            sudo docker pull mongo:latest
 
-            sudo docker rm -f task-backendcontainer
-            sudo docker rm -f frontendcontainer
+            sudo docker rm -f task-backendcontainer || true
+            sudo docker rm -f frontendcontainer || true
+            sudo docker rm -f mongo || true
+
+            sudo docker run -d \
+              --name mongo \
+              --network task_manager_app-network \
+              -p 27017:27017 \
+              mongo:latest
 
             sudo docker run -d \
               --name task-backendcontainer \
@@ -66,7 +74,8 @@ jobs:
             sudo docker run -d \
               --name frontendcontainer \
               --network task_manager_app-network \
-              -p 80:80 \
+              -p 80:3000 \
               poojaraj1/frontend:latest
 
+            sleep 10
             sudo docker ps
